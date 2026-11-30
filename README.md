@@ -26,6 +26,18 @@ go run ./cmd/server
 
 The server applies `internal/db/migrations/001_init.sql` automatically on startup.
 
+### TanStack Web UI (`web/`)
+
+Built with React, Vite, TypeScript, TanStack Router, TanStack Query, and TanStack Table:
+
+```bash
+cd web
+npm install
+npm run dev
+```
+
+Vite dev server runs on `http://localhost:5173` and proxies `/api/*` requests to `http://localhost:8080`.
+
 ## Endpoints
 
 - `POST /statements` — multipart upload (`file`, optional `password`, optional `bank`: `hdfc|icici|sbi`)

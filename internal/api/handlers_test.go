@@ -392,4 +392,13 @@ func TestEndToEndPipelineEndpoints(t *testing.T) {
 	if store.rules["Zepto"] != 1 {
 		t.Fatalf("expected merchant_rules['Zepto'] updated to Food & Dining (1), got %d", store.rules["Zepto"])
 	}
+
+	// 7. CORS preflight check for frontend dev origin.
+	preReq := httptest.NewRequest(http.MethodOptions, "/transactions", nil)
+	preReq.Header.Set("Origin", "http://localhost:5173")
+	recPre := httptest.NewRecorder()
+	h.ServeHTTP(recPre, preReq)
+	if recPre.Code != http.StatusNoContent || recPre.Header().Get("Access-Control-Allow-Origin") != "http://localhost:5173" {
+		t.Fatalf("unexpected CORS preflight response: status=%d allow-origin=%q", recPre.Code, recPre.Header().Get("Access-Control-Allow-Origin"))
+	}
 }

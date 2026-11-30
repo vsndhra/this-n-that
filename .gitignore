@@ -12,3 +12,8 @@
 .DS_Store
 .idea/
 .vscode/
+
+# Frontend build & dependencies
+web/node_modules/
+web/dist/
+
